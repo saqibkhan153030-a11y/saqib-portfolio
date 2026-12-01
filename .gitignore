@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+.env
+.env.local
+.vercel
+dist
+
+# Local backups and generated files
+*.backup
+*.tsbuildinfo

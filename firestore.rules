@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() { return request.auth != null && request.auth.token.admin == true; }
+    function published() { return resource.data.status == 'published'; }
+    match /projects/{id} {
+      allow read: if isAdmin() || published();
+      allow create, update, delete: if isAdmin();
+    }
+    match /{collection}/{id} {
+      allow read: if collection in ['profile','skills','education','experience','certifications','categories'];
+      allow write: if isAdmin();
+    }
+    match /messages/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['name','email','message','createdAt','website'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 100
+        && request.resource.data.email is string && request.resource.data.email.size() <= 200
+        && request.resource.data.message is string && request.resource.data.message.size() <= 4000
+        && request.resource.data.website == '';
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}
