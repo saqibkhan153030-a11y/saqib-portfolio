@@ -23,6 +23,7 @@ import {
   getPublicSkills,
   getPublishedCertificates,
 } from "@/lib/data";
+export const dynamic = "force-dynamic";
 const skillGroups = [
   {
     title: "Programming languages",
@@ -51,6 +52,7 @@ const skillGroups = [
     items: ["Git", "GitHub", "VS Code", "Postman"],
   },
 ];
+
 export default async function Home() {
   const [projects, profile, skills, certificates] = await Promise.all([
     getPublishedProjects(),
