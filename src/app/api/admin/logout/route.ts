@@ -1,2 +1,19 @@
+
 import { NextResponse } from "next/server";
-export async function POST(req:Request){const response=NextResponse.redirect(new URL("/admin/login",req.url));response.cookies.set("__session","",{httpOnly:true,secure:process.env.NODE_ENV==="production",sameSite:"lax",path:"/",maxAge:0});return response;}
+
+export async function POST(req: Request) {
+  const response = NextResponse.redirect(
+    new URL("/admin/login", req.url),
+    { status: 303 }
+  );
+
+  response.cookies.set("__session", "", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: 0,
+  });
+
+  return response;
+}
