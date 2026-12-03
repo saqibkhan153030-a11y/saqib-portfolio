@@ -22,6 +22,8 @@ import {
   getPublicProfile,
   getPublicSkills,
   getPublishedCertificates,
+  getPublishedEducation,
+  getPublishedExperience,
 } from "@/lib/data";
 export const dynamic = "force-dynamic";
 const skillGroups = [
@@ -54,12 +56,14 @@ const skillGroups = [
 ];
 
 export default async function Home() {
-  const [projects, profile, skills, certificates] = await Promise.all([
-    getPublishedProjects(),
-    getPublicProfile(),
-    getPublicSkills(),
-    getPublishedCertificates(),
-  ]);
+const [projects, profile, skills, certificates, education, experience] = await Promise.all([
+  getPublishedProjects(),
+  getPublicProfile(),
+  getPublicSkills(),
+  getPublishedCertificates(),
+  getPublishedEducation(),
+  getPublishedExperience(),
+]);
   const groupedSkills = skills.reduce<Record<string, string[]>>((acc, item) => {
     (acc[item.category] ??= []).push(item.name);
     return acc;
@@ -310,16 +314,41 @@ export default async function Home() {
               </p>
             </Reveal>
             <div className="journey-grid">
-              <Reveal>
-                <article className="journey-card">
-                  <div className="journey-label">EDUCATION · CURRENT</div>
-                  <h3>Computer Science</h3>
-                  <p>COMSATS University Islamabad · Abbottabad Campus</p>
-                  <p className="journey-meta">
-  6th Semester · CGPA {profile.cgpa.toFixed(2)} · Reg. No. SP24-BCS-090
-</p>
-                </article>
-              </Reveal>
+             {education.map((item) => (
+  <Reveal key={item.id}>
+    <article className="journey-card">
+      <div className="journey-label">EDUCATION · CURRENT</div>
+      <h3>{item.degree}</h3>
+      <p>{item.institution}</p>
+
+      <p className="journey-meta">
+        {item.timeline} · CGPA {profile.cgpa.toFixed(2)}
+      </p>
+
+      {item.details && (
+        <p className="journey-note">{item.details}</p>
+      )}
+    </article>
+  </Reveal>
+))}
+
+{experience.map((item) => (
+  <Reveal key={item.id}>
+    <article className="journey-card">
+      <div className="journey-label">EXPERIENCE / MILESTONE</div>
+
+     <h3>{item.title}</h3>
+
+      <p>{item.organization}</p>
+
+      <p className="journey-meta">{item.timeline}</p>
+
+      {item.description && (
+        <p className="journey-note">{item.description}</p>
+      )}
+    </article>
+  </Reveal>
+))}
               <Reveal delay={0.1}>
                 <article className="journey-card">
                   <div className="journey-label">FOCUS AREAS</div>

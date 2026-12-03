@@ -62,3 +62,44 @@ export async function getPublishedCertificates(): Promise<Certificate[]> {
     return starterCertificates;
   }
 }
+
+export type EducationRecord = {
+  id: string;
+  degree: string;
+  institution: string;
+  timeline: string;
+  details: string;
+};
+
+export async function getPublishedEducation(): Promise<EducationRecord[]> {
+  try {
+    const snap = await adminDb().collection("education").get();
+
+    return snap.docs.map((d) => ({
+      id: d.id,
+      ...d.data(),
+    } as EducationRecord));
+  } catch {
+    return [];
+  }
+}
+export type ExperienceRecord = {
+  id: string;
+ title: string;
+  organization: string;
+  timeline: string;
+  description: string;
+};
+
+export async function getPublishedExperience(): Promise<ExperienceRecord[]> {
+  try {
+    const snap = await adminDb().collection("experience").get();
+
+    return snap.docs.map((d) => ({
+      id: d.id,
+      ...d.data(),
+    } as ExperienceRecord));
+  } catch {
+    return [];
+  }
+}
